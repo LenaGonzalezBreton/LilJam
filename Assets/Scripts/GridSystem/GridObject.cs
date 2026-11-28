@@ -34,6 +34,6 @@ namespace GridSystem
             transform.position = grid.GridToWorld(gridPosition);
         }
 
-        public abstract void Interact(PlayerController player);
+        public abstract void Interact(PlayerControler player);
     }
 }
