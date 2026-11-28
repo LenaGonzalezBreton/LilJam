@@ -5,13 +5,12 @@ public class PlayerControler : MonoBehaviour
     
     [Header("Configuration Joueur")]
      public int PlayerId = 1;
+     
      public float MoveSpeed = 5f;
      
      public Rigidbody2D Rb;
 
      private Vector2 Mouvement;
-     
-     
      
     // Update is called once per frame
     void Update()
