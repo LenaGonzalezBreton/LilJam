@@ -41,7 +41,16 @@ namespace Player
             }
 
             if (closest != null)
+            {
                 closest.Interact(inventory);
+                return;
+            }
+
+            if (!inventory.IsEmpty)
+            {
+                inventory.Drop();
+                return;
+            }
         }
 
         private Vector3 GetPositionWithOffset()
