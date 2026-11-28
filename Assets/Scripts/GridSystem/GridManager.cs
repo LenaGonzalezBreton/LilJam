@@ -4,8 +4,8 @@ namespace GridSystem
 {
     public class GridManager : MonoBehaviour
     {
-        [SerializeField] private int width = 10;
-        [SerializeField] private int height = 10;
+        [SerializeField] private int width = 15;
+        [SerializeField] private int height = 7;
         [SerializeField] private float cellSize = 1f;
         [SerializeField] private Vector2 origin = Vector2.zero;
         
