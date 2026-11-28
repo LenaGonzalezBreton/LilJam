@@ -159,9 +159,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   PlayerId: 2
   MoveSpeed: 5
-  POrientation: {fileID: 0}
+  POrientation: {fileID: 9031518368576844974}
   Orientation: Right
-  Rb: {fileID: 0}
+  Rb: {fileID: 1496116348830176101}
 --- !u!114 &9031518368576844974
 MonoBehaviour:
   m_ObjectHideFlags: 0
