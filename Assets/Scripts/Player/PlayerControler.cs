@@ -8,6 +8,7 @@ public class PlayerControler : MonoBehaviour
      public float MoveSpeed = 5f;
      public string Orientation;
      public Rigidbody2D Rb;
+     public Animator Anim;
 
      public bool IsEmpty = true;
      
@@ -19,6 +20,10 @@ public class PlayerControler : MonoBehaviour
         // Input
         Movement.x = Input.GetAxisRaw($"Horizontal_P{PlayerId}");
         Movement.y = Input.GetAxisRaw($"Vertical_P{PlayerId}");
+        
+        Anim.SetFloat("Speed", Movement.magnitude);
+        Anim.SetFloat("Horizontal", Movement.x);
+        Anim.SetFloat("Vertical", Movement.y);
 
         if (Movement.x != 0 || Movement.y != 0)
         {
