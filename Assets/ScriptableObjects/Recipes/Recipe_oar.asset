@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06a6e2de4702fd84cae266f0528839ce, type: 3}
   m_Name: Recipe_oar
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
-  ingredients: []
-  result: {fileID: 0}
+  ingredients:
+  - item: {fileID: 11400000, guid: 70b141e897ea3fc489b7485bc3971f9d, type: 2}
+    quantity: 1
+    consume: 1
+  - item: {fileID: 11400000, guid: 27d01a3123cf5e741afadc422c0aeade, type: 2}
+    quantity: 1
+    consume: 1
+  result: {fileID: 11400000, guid: 12335b7578e1f0f42982e2fcb2391048, type: 2}
   resultQuantity: 1

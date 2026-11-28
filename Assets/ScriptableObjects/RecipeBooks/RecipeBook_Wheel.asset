@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154169cad384995438b35460d966530d, type: 3}
   m_Name: RecipeBook_Wheel
   m_EditorClassIdentifier: Assembly-CSharp::RecipeBook
-  recipes: []
+  recipes:
+  - {fileID: 11400000, guid: 6318784fc495aa94e95cc0300d6bf5f6, type: 2}

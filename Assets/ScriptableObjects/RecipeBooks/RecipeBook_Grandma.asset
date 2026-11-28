@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154169cad384995438b35460d966530d, type: 3}
   m_Name: RecipeBook_Grandma
   m_EditorClassIdentifier: Assembly-CSharp::RecipeBook
-  recipes: []
+  recipes:
+  - {fileID: 11400000, guid: 35c8d749a04e293439f7ea33db5c9627, type: 2}
