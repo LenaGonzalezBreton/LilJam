@@ -3,10 +3,17 @@ using UnityEngine;
 
 public class PlayerControler : MonoBehaviour
 {
-    [Header("Configuration Joueur")]
-     public int PlayerId = 1;
-     public float MoveSpeed = 5f;
-     public string Orientation;
+    [Header("Configuration Joueur")] public int PlayerId = 1;
+    public float MoveSpeed = 5f;
+    public OrientationType Orientation;
+
+    public enum OrientationType
+    {
+        Top,
+        Bottom,
+        Left,
+        Right
+    }
      public Rigidbody2D Rb;
 
      public bool IsEmpty = true;
@@ -46,20 +53,20 @@ public class PlayerControler : MonoBehaviour
     {
         if (input.x > 0.5)
         {
-            Orientation = "right";
+            Orientation = OrientationType.Right;
         }
         else if (input.x < -0.5)
         {
-            Orientation = "left";
+            Orientation = OrientationType.Left;
         }
         
         if (input.y > 0.5)
         {
-            Orientation = "up";
+            Orientation = OrientationType.Top;
         }
         else if (input.y < -0.5)
         {
-            Orientation = "down";
+            Orientation = OrientationType.Bottom;
         }
     }
 }

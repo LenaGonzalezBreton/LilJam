@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Wood
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Bois
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 851afbba85a5f406fb7cfe5879f09407, type: 3}
