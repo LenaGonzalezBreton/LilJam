@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154169cad384995438b35460d966530d, type: 3}
   m_Name: RecipeBook_Anvil
   m_EditorClassIdentifier: Assembly-CSharp::RecipeBook
-  recipes: []
+  recipes:
+  - {fileID: 11400000, guid: 7377c1e7588a0f447bbab8dbf71f0a06, type: 2}

@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06a6e2de4702fd84cae266f0528839ce, type: 3}
   m_Name: Recipe_ingot
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
-  ingredients: []
-  result: {fileID: 0}
+  ingredients:
+  - item: {fileID: 11400000, guid: 38b929707a9f8bf45b07029145e8761b, type: 2}
+    quantity: 1
+    consume: 1
+  result: {fileID: 11400000, guid: 650d9a8818de20f409bcbd867d1d4db7, type: 2}
   resultQuantity: 1

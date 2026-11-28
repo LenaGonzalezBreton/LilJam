@@ -211,6 +211,102 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1731114879
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1731114880}
+  - component: {fileID: 1731114881}
+  m_Layer: 0
+  m_Name: RecipeTester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1731114880
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731114879}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1731114881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731114879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 166301f7e91e7e744a8d7ac2307c990b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeTest
+  recipe: {fileID: 11400000, guid: f1b188b1eb88540499df19566314ca03, type: 2}
+  items:
+  - {fileID: 11400000, guid: 70b141e897ea3fc489b7485bc3971f9d, type: 2}
+  - {fileID: 11400000, guid: 70b141e897ea3fc489b7485bc3971f9d, type: 2}
+  - {fileID: 11400000, guid: 70b141e897ea3fc489b7485bc3971f9d, type: 2}
+--- !u!1 &1787064170
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1787064172}
+  - component: {fileID: 1787064171}
+  m_Layer: 0
+  m_Name: RecipeBookTester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1787064171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787064170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37b69766e9cf8be4fab910bf62ca2846, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeBookTest
+  recipeBook: {fileID: 11400000, guid: a71eb3457e275d0409aa6e780df4fd9a, type: 2}
+  items:
+  - {fileID: 11400000, guid: 650d9a8818de20f409bcbd867d1d4db7, type: 2}
+--- !u!4 &1787064172
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787064170}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1898621814
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -293,6 +389,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   PlayerId: 1
   MoveSpeed: 5
+  POrientation: {fileID: 0}
+  Orientation: 
   Rb: {fileID: 1898621817}
 --- !u!50 &1898621817
 Rigidbody2D:
@@ -403,6 +501,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   PlayerId: 2
   MoveSpeed: 5
+  POrientation: {fileID: 0}
+  Orientation: 
   Rb: {fileID: 2060212285}
 --- !u!50 &2060212285
 Rigidbody2D:
@@ -438,3 +538,5 @@ SceneRoots:
   - {fileID: 1297092948}
   - {fileID: 1898621814}
   - {fileID: 2060212282}
+  - {fileID: 1731114880}
+  - {fileID: 1787064172}

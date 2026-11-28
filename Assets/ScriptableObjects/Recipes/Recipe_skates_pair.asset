@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06a6e2de4702fd84cae266f0528839ce, type: 3}
   m_Name: Recipe_skates_pair
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
-  ingredients: []
-  result: {fileID: 0}
+  ingredients:
+  - item: {fileID: 11400000, guid: eaf73b10252a1454fadefd84a1c50f4c, type: 2}
+    quantity: 2
+    consume: 1
+  result: {fileID: 11400000, guid: 38eeba625592a5f4083b2e4ea67cd83a, type: 2}
   resultQuantity: 1
