@@ -5,6 +5,7 @@ public class PlayerControler : MonoBehaviour
     
     [Header("Configuration Joueur")]
      public int PlayerId = 1;
+     
      public float MoveSpeed = 5f;
      
      public Orientation POrientation;
@@ -16,8 +17,6 @@ public class PlayerControler : MonoBehaviour
      private Vector2 Movement;
      
      private 
-     
-     
      
     // Update is called once per frame
     void Update()
