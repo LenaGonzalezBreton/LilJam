@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b157885b223b9c84498f2d1975bdf207, type: 3}
   m_Name: Needles
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  displayName: 
+  displayName: "Aiguilles \xE0 tricoter"
   sprite: {fileID: 0}
