@@ -8,6 +8,7 @@ public class CounterSlot : MonoBehaviour
 {
     [SerializeField] private NPCOrder currentOrder;
     [SerializeField] private ItemData depositedItem;
+    
     public event Action<NPCOrder> OrderCompleted;
     public ParticleSystem successParticles;
     [SerializeField] private Vector2Int rewardCell;
@@ -16,12 +17,8 @@ public class CounterSlot : MonoBehaviour
 
 
     [Header("Audio")]
-    [SerializeField] private StationAudio stationAudio;
-
-    public void Start()
-    {
-        stationAudio = GetComponent<StationAudio>();
-    }
+    [SerializeField] private StationAudio successStationAudio;
+    [SerializeField] private StationAudio failStationAudio;
     
     public void CheckItem(CarryableItem item)
     {
@@ -39,7 +36,11 @@ public class CounterSlot : MonoBehaviour
     public bool TryDeposit(ItemData item)
     {
         if (item == null || currentOrder == null || item != currentOrder.RequestedItem)
+        {
+            if(failStationAudio)
+                failStationAudio.PlayDeposit();
             return false;
+        }
         depositedItem = item;
         CheckDelivery();
         return true;
@@ -61,8 +62,8 @@ public class CounterSlot : MonoBehaviour
         }
 
         successParticles.Play();
-        if (stationAudio)
-            stationAudio.PlayDeposit();
+        if (successStationAudio)
+            successStationAudio.PlayDeposit();
         
         OrderCompleted?.Invoke(completedOrder);
     }

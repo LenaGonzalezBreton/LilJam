@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
+
 public class OrderManager : MonoBehaviour
 {
     [SerializeField]
@@ -9,6 +11,9 @@ public class OrderManager : MonoBehaviour
 
     private int currentIndex = 0;
     private NPCOrder activeOrder;
+
+    public Image CreditsImage;
+    [SerializeField, Min(0f)] private float creditsFadeDuration = 2f;
 
     private void OnEnable()
     {
@@ -24,6 +29,9 @@ public class OrderManager : MonoBehaviour
 
     private void Start() // Désactive tous les PNJ et affiche le premier
     {
+        if (CreditsImage != null)
+            CreditsImage.enabled = false;
+
         foreach (NPCOrder order in orders)
         {
             if (order == null)
@@ -45,7 +53,14 @@ public class OrderManager : MonoBehaviour
         {
             if (counterSlot != null)
                 counterSlot.SetCurrentOrder(null);
-            Debug.Log("Toutes les commandes sont passées");
+
+            if (CreditsImage != null)
+            {
+                CreditsImage.enabled = true;
+                CreditsImage.canvasRenderer.SetAlpha(0f);
+                CreditsImage.CrossFadeAlpha(1f, creditsFadeDuration, true);
+            }
+
             return;
         }
 
