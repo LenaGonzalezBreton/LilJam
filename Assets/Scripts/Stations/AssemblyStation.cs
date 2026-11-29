@@ -21,6 +21,9 @@ namespace Stations
         [SerializeField] private Transform outputPointP1;
         [SerializeField] private Transform outputPointP2;
 
+        [Header("Audio")]
+        [SerializeField] private StationAudio stationAudio;
+
         private CarryableItem slotP1;
         private CarryableItem slotP2;
         private int lastDepositorPlayerId;
@@ -114,6 +117,8 @@ namespace Stations
 
             SetSlot(playerId, item);
             lastDepositorPlayerId = playerId;
+
+            if (stationAudio) stationAudio.PlayDeposit();
 
             Debug.Log($"{item.Data.displayName} déposé sur {name} (slot Joueur {playerId}).");
 
