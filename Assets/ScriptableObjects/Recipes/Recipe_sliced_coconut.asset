@@ -13,9 +13,6 @@ MonoBehaviour:
   m_Name: Recipe_sliced_coconut
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
   ingredients:
-  - item: {fileID: 11400000, guid: b3e470dc6159b1845bdddb7981e944bc, type: 2}
-    quantity: 1
-    consume: 1
   - item: {fileID: 11400000, guid: 0c7437a1956dbf148b628b082dad38c1, type: 2}
     quantity: 1
     consume: 1

@@ -4235,7 +4235,7 @@ PrefabInstance:
       objectReference: {fileID: -7833671090200325546, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}
     - target: {fileID: 6328884898441652985, guid: 594c6165cfb9b4147a361e239f112ffc, type: 3}
       propertyPath: sentences.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6328884898441652985, guid: 594c6165cfb9b4147a361e239f112ffc, type: 3}
       propertyPath: 'sentences.Array.data[0]'
@@ -4252,6 +4252,10 @@ PrefabInstance:
     - target: {fileID: 6328884898441652985, guid: 594c6165cfb9b4147a361e239f112ffc, type: 3}
       propertyPath: 'sentences.Array.data[3]'
       value: "tu pourrais m\u2019en refaire"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328884898441652985, guid: 594c6165cfb9b4147a361e239f112ffc, type: 3}
+      propertyPath: 'sentences.Array.data[4]'
+      value: en echange je te donne une noix de coco
       objectReference: {fileID: 0}
     - target: {fileID: 7266364510563297314, guid: 594c6165cfb9b4147a361e239f112ffc, type: 3}
       propertyPath: m_AnchoredPosition.y
