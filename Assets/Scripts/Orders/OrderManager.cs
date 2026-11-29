@@ -12,48 +12,70 @@ public class OrderManager : MonoBehaviour
 
     private void OnEnable()
     {
-        counterSlot.OrderCompleted += HandleOrderCompleted; // Ecoute des evenements du comptoir
-        
+        if (counterSlot != null)
+            counterSlot.OrderCompleted += HandleOrderCompleted; // Ecoute des evenements du comptoir
     }
 
     private void OnDisable()
     {
-        counterSlot.OrderCompleted -= HandleOrderCompleted; 
+        if (counterSlot != null)
+            counterSlot.OrderCompleted -= HandleOrderCompleted;
     }
 
     private void Start() // Désactive tous les PNJ et affiche le premier
     {
-        foreach (NPCOrder order in orders )
+        foreach (NPCOrder order in orders)
         {
+            if (order == null)
+                continue;
+
+            NPCMovement movement = order.GetComponent<NPCMovement>();
+            if (movement != null)
+                movement.StopMoving();
+
             order.gameObject.SetActive(false);
-            
         }
 
         ShowNextOrder();
     }
 
-    private void ShowNextOrder() // Méthode qui affiche le prochain pnj
+    private void ShowNextOrder() // Méthode qui affiche le prochain pnj et lui donne l'ordre d'avancer
     {
         if (currentIndex >= orders.Count)
         {
-            counterSlot.SetCurrentOrder(null);
+            if (counterSlot != null)
+                counterSlot.SetCurrentOrder(null);
             Debug.Log("Toutes les commandes sont passées");
             return;
         }
+
         activeOrder = orders[currentIndex];
         activeOrder.gameObject.SetActive(true);
-        counterSlot.SetCurrentOrder(activeOrder);
-        Debug.Log("Nouvelle commande : " + activeOrder.RequestedItem.displayName);
-        
+
+        NPCMovement movement = activeOrder.GetComponent<NPCMovement>();
+        if (movement != null)
+            movement.StartMoving();
+
+        if (counterSlot != null)
+            counterSlot.SetCurrentOrder(activeOrder);
+
+        string itemName = activeOrder.RequestedItem != null ? activeOrder.RequestedItem.displayName : "Aucun item";
+        Debug.Log("Nouvelle commande : " + itemName);
     }
 
     private void HandleOrderCompleted(NPCOrder completedOrder) // Gestion de la complétion de la commande
     {
         Debug.Log("OrderManager received event");
-        if (completedOrder != activeOrder){
+        if (completedOrder != activeOrder)
+        {
             Debug.LogWarning("Completed order is not the active order");
             return;
         }
+
+        NPCMovement movement = completedOrder.GetComponent<NPCMovement>();
+        if (movement != null)
+            movement.StopMoving();
+
         completedOrder.gameObject.SetActive(false);
         activeOrder = null;
         currentIndex++;
