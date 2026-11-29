@@ -86,9 +86,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4033801789255573478, guid: 85f948e07ed6e4559b478d8fc5c325be, type: 3}
+  m_Sprite: {fileID: 1757168063971477599, guid: 65971b12f584a61479be3f4ccbedc5b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -109,7 +109,7 @@ Animator:
   m_GameObject: {fileID: 2955116225874468977}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 6008057147976915823, guid: 85f948e07ed6e4559b478d8fc5c325be, type: 3}
+  m_Controller: {fileID: 9100000, guid: f56cbe3745d0d48be9ed5bf6497ea6b6, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -162,8 +162,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   PlayerId: 1
   MoveSpeed: 5
-  Orientation: Top
-  Rb: {fileID: 8684415687681216503}
+  Orientation: 0
+  inventory: {fileID: 0}
   IsEmpty: 1
 --- !u!61 &361293679405025159
 BoxCollider2D:
@@ -199,11 +199,11 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 1}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: -0.10000001}
-    oldSize: {x: 1, y: 1.875}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1.3333334}
     newSize: {x: 1, y: 1.9375}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -228,7 +228,6 @@ MonoBehaviour:
   interactableLayer:
     serializedVersion: 2
     m_Bits: 64
-  yOffset: 1
 --- !u!114 &289285947164543862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,6 +241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerInventory
   holdPoint: {fileID: 5046298043530343449}
+  gridManager: {fileID: 0}
 --- !u!1 &4133758749524462918
 GameObject:
   m_ObjectHideFlags: 0
