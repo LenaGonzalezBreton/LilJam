@@ -5,18 +5,29 @@ public class NPCMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private string stopZoneTag = "DialogueTriggerZone";
+    
+    public bool HaveToMove = false;
 
     private Rigidbody2D rb;
-    private bool isMoving = true;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
+    public void StartMoving()
+    {
+        HaveToMove = true;
+    }
+
+    public void StopMoving()
+    {
+        HaveToMove = false;
+    }
+
     private void FixedUpdate()
     {
-        if (!isMoving)
+        if (!HaveToMove)
             return;
 
         // Déplace le PNJ de droite à gauche jusqu'à la zone de déclenchement.
@@ -30,6 +41,6 @@ public class NPCMovement : MonoBehaviour
             return;
 
         // Arrête le PNJ dès son arrivée dans la trigger zone.
-        isMoving = false;
+        StopMoving();
     }
 }
