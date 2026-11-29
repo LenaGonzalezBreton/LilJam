@@ -1,0 +1,62 @@
+using UnityEngine;
+using System.Collections.Generic;
+public class OrderManager : MonoBehaviour
+{
+    [SerializeField]
+    private CounterSlot counterSlot;
+    [SerializeField]
+    private List<NPCOrder> orders = new List<NPCOrder>();
+
+    private int currentIndex = 0;
+    private NPCOrder activeOrder;
+
+    private void OnEnable()
+    {
+        counterSlot.OrderCompleted += HandleOrderCompleted; // Ecoute des evenements du comptoir
+        
+    }
+
+    private void OnDisable()
+    {
+        counterSlot.OrderCompleted -= HandleOrderCompleted; 
+    }
+
+    private void Start() // Désactive tous les PNJ et affiche le premier
+    {
+        foreach (NPCOrder order in orders )
+        {
+            order.gameObject.SetActive(false);
+            
+        }
+
+        ShowNextOrder();
+    }
+
+    private void ShowNextOrder() // Méthode qui affiche le prochain pnj
+    {
+        if (currentIndex >= orders.Count)
+        {
+            counterSlot.SetCurrentOrder(null);
+            Debug.Log("Toutes les commandes sont passées");
+            return;
+        }
+        activeOrder = orders[currentIndex];
+        activeOrder.gameObject.SetActive(true);
+        counterSlot.SetCurrentOrder(activeOrder);
+        Debug.Log("Nouvelle commande : " + activeOrder.RequestedItem.displayName);
+        
+    }
+
+    private void HandleOrderCompleted(NPCOrder completedOrder) // Gestion de la complétion de la commande
+    {
+        Debug.Log("OrderManager received event");
+        if (completedOrder != activeOrder){
+            Debug.LogWarning("Completed order is not the active order");
+            return;
+        }
+        completedOrder.gameObject.SetActive(false);
+        activeOrder = null;
+        currentIndex++;
+        ShowNextOrder();
+    }
+}

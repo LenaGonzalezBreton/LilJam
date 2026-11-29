@@ -1,10 +1,15 @@
 using UnityEngine;
-
+using System;
 public class CounterSlot : MonoBehaviour
 {
     [SerializeField] private NPCOrder currentOrder;
     [SerializeField] private ItemData depositedItem;
+    public event Action<NPCOrder> OrderCompleted;
 
+    public void SetCurrentOrder(NPCOrder order)
+    {
+        currentOrder = order;
+    }
     public bool TryDeposit(ItemData item)
     {
         if (item == null || depositedItem !=null || currentOrder == null)
@@ -18,9 +23,13 @@ public class CounterSlot : MonoBehaviour
     {
         if (depositedItem != currentOrder.RequestedItem)
             return;
+        NPCOrder completedOrder = currentOrder;
+        
         depositedItem = null;
         currentOrder = null;
         Debug.Log("Order completed");
+        
+        OrderCompleted?.Invoke(completedOrder);
     }
 
     public ItemData TakeItem()
