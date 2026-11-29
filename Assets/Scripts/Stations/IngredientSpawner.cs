@@ -8,30 +8,29 @@ namespace Stations
     {
         [SerializeField] private ItemData Ingredient;
         [SerializeField] private CarryableItem ItemPrefab;
+        
+        [Header("Audio")]
+        [SerializeField] private StationAudio stationAudio;
 
+        public void Start()
+        {
+            stationAudio = GetComponent<StationAudio>();
+        }
+        
         public void Interact(PlayerInventory player)
         {
             if (!player.IsEmpty)
-            {
-                Debug.Log("Le joueur porte déjà un objet.");
                 return;
-            }
 
             if (Ingredient == null || ItemPrefab == null)
-            {
-                Debug.LogWarning(
-                    "L'ingrédient ou le prefab n'est pas configuré.",
-                    this
-                );
                 return;
-            }
 
             CarryableItem item = Instantiate(ItemPrefab);
             item.SetData(Ingredient);
 
             player.PickUp(item);
-
-            Debug.Log($"{player.name} récupère : {Ingredient.displayName}");
+            if (stationAudio)
+                stationAudio.PlayDeposit();
         }
     }
 }
