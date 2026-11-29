@@ -17,6 +17,9 @@ namespace Stations
         [SerializeField] private Transform itemPoint;
         [SerializeField] private float itemSpacing = 0.3f;
 
+        [Header("Audio")]
+        [SerializeField] private StationAudio stationAudio;
+
         private readonly List<CarryableItem> items = new();
         private bool isCrafting;
 
@@ -54,6 +57,8 @@ namespace Stations
 
             items.Add(item);
             UpdateItemPositions();
+
+            if (stationAudio) stationAudio.PlayDeposit();
 
             Debug.Log($"{item.Data.displayName} déposé sur {name}.");
 
@@ -112,7 +117,7 @@ namespace Stations
         private IEnumerator Craft(RecipeData recipe)
         {
             isCrafting = true;
-            
+
             yield return new WaitForSeconds(craftingTime);
 
             ConsumeIngredients(recipe);
