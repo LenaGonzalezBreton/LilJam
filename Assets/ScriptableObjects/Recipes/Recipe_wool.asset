@@ -15,6 +15,6 @@ MonoBehaviour:
   ingredients:
   - item: {fileID: 11400000, guid: 06b0e4ef2436716478a63e7ff7db202f, type: 2}
     quantity: 1
-    consume: 1
+    consume: 0
   result: {fileID: 11400000, guid: df5b434e5b68582408ce62acf3ad0f0b, type: 2}
   resultQuantity: 1
