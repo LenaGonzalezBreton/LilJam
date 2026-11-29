@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Coconut
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Noix de coco
-  sprite: {fileID: 0}
+  sprite: {fileID: -4538752222985096420, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

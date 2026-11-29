@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Oars
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "Paire de r\xE2mes"
-  sprite: {fileID: 0}
+  sprite: {fileID: -7833671090200325546, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

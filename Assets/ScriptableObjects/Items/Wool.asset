@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Wool
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Laine
-  sprite: {fileID: 0}
+  sprite: {fileID: 1784186740104572286, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

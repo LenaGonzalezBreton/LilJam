@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Leather
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Cuir
-  sprite: {fileID: 0}
+  sprite: {fileID: 8436657204533251546, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

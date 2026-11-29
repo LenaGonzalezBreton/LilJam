@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Ingot
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Lingot
-  sprite: {fileID: 0}
+  sprite: {fileID: -7583409310137716746, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}
