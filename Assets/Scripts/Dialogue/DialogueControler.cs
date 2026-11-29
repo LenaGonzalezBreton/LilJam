@@ -7,6 +7,11 @@ public class NPCDialogue : MonoBehaviour
     public GameObject dialogueBox;
     public TextMeshProUGUI dialogueText;
     public Image Object;
+
+    [SerializeField] private NPCOrder npcOrder;
+    [SerializeField] private Sprite orderBubbleSprite;
+
+    private SpriteRenderer dialogueBoxRenderer;
     
     public string[] sentences;
     private int sentenceIndex = 0;
@@ -14,11 +19,23 @@ public class NPCDialogue : MonoBehaviour
     private bool isInTriggerZone = false;
     private bool Finshed = false;
 
+    private void Awake()
+    {
+        if (npcOrder == null)
+            npcOrder = GetComponent<NPCOrder>();
+
+        if (dialogueBox != null)
+            dialogueBoxRenderer = dialogueBox.GetComponent<SpriteRenderer>();
+    }
+
     void Start()
     {
-        // S'assure que la bulle est cachée au lancement
+        // S'assure que la bulle et l'icône de commande sont cachées au lancement
         if (dialogueBox != null)
             dialogueBox.SetActive(false);
+
+        if (Object != null)
+            Object.gameObject.SetActive(false);
     }
     
     void Update()
@@ -27,17 +44,23 @@ public class NPCDialogue : MonoBehaviour
         {
             if (!hasAlreadyTalked && isInTriggerZone)
             {
-                dialogueText.text = sentences[sentenceIndex];
-                hasAlreadyTalked = true;
+                if (sentences != null && sentences.Length > 0)
+                {
+                    dialogueText.text = sentences[sentenceIndex];
+                    hasAlreadyTalked = true;
+                }
+                else
+                {
+                    FinishDialogue();
+                }
             }
 
             if (hasAlreadyTalked && Input.GetKeyUp(KeyCode.Space))
             {
-                
                 string currentSentence = NextSentence();
                 if (currentSentence != null)
                 {
-                    dialogueText.text = sentences[sentenceIndex];
+                    dialogueText.text = currentSentence;
                 }
             }
         }
@@ -45,7 +68,7 @@ public class NPCDialogue : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
-         if (collider.CompareTag("DialogueTriggerZone")&& !Finshed)
+         if (collider.CompareTag("DialogueTriggerZone") && !Finshed)
          {
              if (!this.isInTriggerZone)
              {
@@ -60,7 +83,11 @@ public class NPCDialogue : MonoBehaviour
         if (collider.CompareTag("DialogueTriggerZone"))
         {
             isInTriggerZone = false;
-            dialogueBox.SetActive(false);
+
+            // Ne ferme la bulle que si le dialogue n'est pas encore terminé
+            // (sinon on laisse le sprite de l'item demandé affiché au-dessus du PNJ)
+            if (!Finshed && dialogueBox != null)
+                dialogueBox.SetActive(false);
         }
     }
     
@@ -69,16 +96,44 @@ public class NPCDialogue : MonoBehaviour
     {
         sentenceIndex++;
 
-        if (sentenceIndex < sentences.Length )
+        if (sentenceIndex < sentences.Length)
         {
             return sentences[sentenceIndex];
         }
         else
         {
-            Finshed = true;
-            dialogueBox.SetActive(false);
+            FinishDialogue();
         }
 
         return null;
+    }
+
+    private void FinishDialogue()
+    {
+        Finshed = true;
+
+        if (dialogueText != null)
+            dialogueText.gameObject.SetActive(false);
+
+        Sprite requestedSprite = npcOrder != null && npcOrder.RequestedItem != null
+            ? npcOrder.RequestedItem.sprite
+            : null;
+
+        if (Object != null && requestedSprite != null)
+        {
+            if (orderBubbleSprite != null && dialogueBoxRenderer != null)
+                dialogueBoxRenderer.sprite = orderBubbleSprite;
+
+            Object.sprite = requestedSprite;
+            Object.preserveAspect = true;
+            Object.gameObject.SetActive(true);
+
+            if (dialogueBox != null)
+                dialogueBox.SetActive(true);
+        }
+        else if (dialogueBox != null)
+        {
+            dialogueBox.SetActive(false);
+        }
     }
 }
