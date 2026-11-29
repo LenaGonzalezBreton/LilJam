@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Plate
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "Plaque m\xE9tallique"
-  sprite: {fileID: 0}
+  sprite: {fileID: 6191716412420617325, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

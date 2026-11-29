@@ -18,7 +18,7 @@ namespace Stations
         [SerializeField] private float itemSpacing = 0.3f;
 
         private readonly List<CarryableItem> items = new();
-        private bool isCrafting;
+        public bool isCrafting;
 
         public void Interact(PlayerInventory player)
         {
@@ -46,6 +46,9 @@ namespace Stations
                 Debug.LogWarning("L'objet porté n'a pas de ItemData.", heldItem);
                 return;
             }
+
+            if (recipeBook == null || !recipeBook.AcceptsIngredient(heldItem.Data))
+                return;
 
             CarryableItem item = player.TakeItem();
 
@@ -96,10 +99,7 @@ namespace Stations
             RecipeData recipe = recipeBook.FindMatchingRecipe(depositedData);
 
             if (recipe == null)
-            {
-                Debug.Log($"Aucune recette complète sur {name}.");
                 return;
-            }
 
             if (recipe.result == null || itemPrefab == null)
             {

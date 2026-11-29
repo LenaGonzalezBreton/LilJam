@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Boxing_glove
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Gants de boxe
-  sprite: {fileID: 0}
+  sprite: {fileID: 6355480216337973169, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Oar
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "R\xE2me"
-  sprite: {fileID: 0}
+  sprite: {fileID: -5428206428529569624, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

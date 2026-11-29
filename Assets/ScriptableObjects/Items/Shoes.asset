@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Shoes
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Paire de chaussures
-  sprite: {fileID: 0}
+  sprite: {fileID: -6338023803479276477, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

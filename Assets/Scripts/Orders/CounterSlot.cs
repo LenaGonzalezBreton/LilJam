@@ -1,11 +1,22 @@
 using UnityEngine;
 using System;
+using Crafting;
+
 public class CounterSlot : MonoBehaviour
 {
     [SerializeField] private NPCOrder currentOrder;
     [SerializeField] private ItemData depositedItem;
     public event Action<NPCOrder> OrderCompleted;
+    
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        CarryableItem item = other.GetComponentInParent<CarryableItem>();
+        if (item == null)
+            return;
 
+        TryDeposit(item.Data);
+    }
+    
     public void SetCurrentOrder(NPCOrder order)
     {
         currentOrder = order;
