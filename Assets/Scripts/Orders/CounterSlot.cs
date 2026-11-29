@@ -1,6 +1,8 @@
 using UnityEngine;
 using System;
 using Crafting;
+using GridSystem;
+using Stations;
 
 public class CounterSlot : MonoBehaviour
 {
@@ -8,10 +10,21 @@ public class CounterSlot : MonoBehaviour
     [SerializeField] private ItemData depositedItem;
     public event Action<NPCOrder> OrderCompleted;
     public ParticleSystem successParticles;
+    [SerializeField] private Vector2Int rewardCell;
+    [SerializeField] private GridManager gridManager;
+    [SerializeField] private CarryableItem rewardPrefab;
+
+
+    [Header("Audio")]
+    [SerializeField] private StationAudio stationAudio;
+
+    public void Start()
+    {
+        stationAudio = GetComponent<StationAudio>();
+    }
     
     public void CheckItem(CarryableItem item)
     {
-        successParticles.Play();
         if (item == null)
             return;
 
@@ -38,8 +51,18 @@ public class CounterSlot : MonoBehaviour
         
         depositedItem = null;
         currentOrder = null;
-        Debug.Log("Order completed");
+        if (completedOrder.RewardItem && gridManager != null && rewardPrefab != null
+            && gridManager.IsInsideGrid(rewardCell))
+        {
+            Vector3 position = gridManager.GridToWorld(rewardCell);
+            CarryableItem reward = Instantiate(rewardPrefab, position, Quaternion.identity);
+            reward.SetData(completedOrder.RewardItem);
+            reward.SetCarried(false);
+        }
+
         successParticles.Play();
+        if (stationAudio)
+            stationAudio.PlayDeposit();
         
         OrderCompleted?.Invoke(completedOrder);
     }
