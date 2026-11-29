@@ -13,9 +13,6 @@ MonoBehaviour:
   m_Name: Recipe_sock
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
   ingredients:
-  - item: {fileID: 11400000, guid: df5b434e5b68582408ce62acf3ad0f0b, type: 2}
-    quantity: 1
-    consume: 1
   - item: {fileID: 11400000, guid: 6c9dbc637d36e4945827072de54b01ad, type: 2}
     quantity: 1
     consume: 1
