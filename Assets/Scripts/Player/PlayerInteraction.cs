@@ -9,12 +9,11 @@ namespace Player
         [SerializeField] private PlayerInventory inventory;
         [SerializeField] private float interactionRadius = .8f;
         [SerializeField] private LayerMask interactableLayer;
-        [SerializeField] private float yOffset = 1f;
 
         public void TryInteract()
         {
             Collider2D[] nearbyColliders = Physics2D.OverlapCircleAll(
-                GetPositionWithOffset(),
+                transform.position,
                 interactionRadius,
                 interactableLayer
             );
@@ -30,8 +29,8 @@ namespace Player
                 if (interactable == null)
                     continue;
 
-                Vector2 closestPoint = nearbyCollider.ClosestPoint(GetPositionWithOffset());
-                float distance = Vector2.Distance(GetPositionWithOffset(), closestPoint);
+                Vector2 closestPoint = nearbyCollider.ClosestPoint(transform.position);
+                float distance = Vector2.Distance(transform.position, closestPoint);
 
                 if (distance < closestDistance)
                 {
@@ -53,15 +52,10 @@ namespace Player
             }
         }
 
-        private Vector3 GetPositionWithOffset()
-        {
-            return transform.position + new Vector3(0, yOffset, 0);
-        }
-
         private void OnDrawGizmos()
         {
             Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(GetPositionWithOffset(), interactionRadius);
+            Gizmos.DrawWireSphere(transform.position, interactionRadius);
         }
     }
 }

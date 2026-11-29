@@ -1,34 +1,18 @@
-using System;
 using Crafting;
 using GridSystem;
+using UnityEngine;
 
 namespace Player
 {
-    using UnityEngine;
-    
-    using UnityEngine;
-
     public class PlayerInventory : MonoBehaviour
     {
         [SerializeField] private Transform holdPoint;
         [SerializeField] private GridManager gridManager;
         
-        // Layers des murs, stations et objets qui empêchent un dépôt.
-        [SerializeField] private LayerMask dropBlockingLayers;
-        [SerializeField] private Transform cellHighlight;
-        // Légèrement inférieur à 1 pour éviter de détecter un objet
-        // qui touche uniquement le bord d'une case voisine.
-        [SerializeField, Range(0.1f, 1f)]
-        private float dropCheckSize = 0.9f;
-
         public CarryableItem HeldItem { get; private set; }
 
         public bool IsEmpty => HeldItem == null;
 
-        private void LateUpdate()
-        {
-            UpdateCellHighlight();
-        }
 
         public void PickUp(CarryableItem item)
         {
@@ -54,26 +38,20 @@ namespace Player
             return item;
         }
         
-        public void Drop()
+        private GridCell GetPlayerCell()
         {
-            if (IsEmpty)
-                return;
+            Vector2Int position = gridManager.WorldToGridPosition(transform.position);
+            return gridManager.GetCell(position);
+        }
 
-            if (gridManager == null)
-            {
-                Debug.LogWarning("Aucun GridManager configuré.", this);
-                return;
-            }
+        private GridCell GetAdjacentCell(out Vector2Int cellPosition)
+        {
+            cellPosition = default;
+            PlayerControler player = GetComponentInParent<PlayerControler>();
+            if (player == null || gridManager == null)
+                return null;
 
-            PlayerControler pc = GetComponentInParent<PlayerControler>();
-
-            if (pc == null)
-            {
-                Debug.LogWarning("PlayerControler introuvable.", this);
-                return;
-            }
-
-            Vector2Int direction = pc.Orientation switch
+            Vector2Int direction = player.Orientation switch
             {
                 PlayerControler.OrientationType.Top => Vector2Int.up,
                 PlayerControler.OrientationType.Bottom => Vector2Int.down,
@@ -83,83 +61,44 @@ namespace Player
             };
 
             if (direction == Vector2Int.zero)
+                return null;
+
+            Vector2Int playerCell = gridManager.WorldToGridPosition(player.transform.position);
+            cellPosition = playerCell + direction;
+            return gridManager.GetCell(cellPosition);
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            if (!Application.isPlaying)
                 return;
 
-            Vector3 playerPosition = pc.transform.position + Vector3.up;
+            GridCell cell = GetAdjacentCell(out Vector2Int cellPosition);
+            if (cell == null)
+                return;
 
-            Vector2Int playerCell =
-                gridManager.WorldToGridPosition(playerPosition);
-            
-            Vector2Int targetCell = playerCell + direction;
-            
-            Vector3 cellCenter = gridManager.GridToWorld(targetCell);
+            Gizmos.color = cell.Occupant == null ? Color.green : Color.red;
+            Gizmos.DrawWireCube(gridManager.GridToWorld(cellPosition), gridManager.CellDimensions);
+        }
 
-            if (!IsDropCellFree(cellCenter))
+        public void Drop()
+        {
+            if (IsEmpty)
                 return;
             
+            Debug.Log("Is empty");
+
+            GridCell cell = GetAdjacentCell(out Vector2Int cellPosition);
+            if (cell == null || cell.Occupant != null) 
+                return;
+            
+            Debug.Log($"Dropping item {HeldItem}");
+
             CarryableItem item = TakeItem();
 
             item.transform.SetParent(null);
-            item.transform.position = gridManager.GridToWorld(targetCell);
+            item.transform.position = gridManager.GridToWorld(cellPosition);
             item.SetCarried(false);
-        }
-
-        private bool IsDropCellFree(Vector3 cellCenter)
-        {
-            float size = gridManager.CellSize * dropCheckSize;
-            Vector2 boxSize = new Vector2(size, size);
-
-            Collider2D obstacle = Physics2D.OverlapBox(
-                cellCenter,
-                boxSize,
-                0f,
-                dropBlockingLayers
-            );
-
-            return obstacle == null;
-        }
-        
-        private void UpdateCellHighlight()
-        {
-            if (gridManager == null || cellHighlight == null)
-                return;
-
-            PlayerControler pc = GetComponentInParent<PlayerControler>();
-
-            if (pc == null)
-                return;
-
-            Vector2Int direction = pc.Orientation switch
-            {
-                PlayerControler.OrientationType.Top => Vector2Int.up,
-                PlayerControler.OrientationType.Bottom => Vector2Int.down,
-                PlayerControler.OrientationType.Left => Vector2Int.left,
-                PlayerControler.OrientationType.Right => Vector2Int.right,
-                _ => Vector2Int.zero
-            };
-
-            Vector3 playerPosition = pc.transform.position + Vector3.up;
-
-            Vector2Int playerCell =
-                gridManager.WorldToGridPosition(playerPosition);
-
-            Vector2Int targetCell = playerCell + direction;
-
-            bool isValid = direction != Vector2Int.zero
-                           && gridManager.IsInsideGrid(targetCell);
-
-            cellHighlight.gameObject.SetActive(isValid);
-
-            if (!isValid)
-                return;
-
-            cellHighlight.position = gridManager.GridToWorld(targetCell);
-
-            cellHighlight.localScale = new Vector3(
-                gridManager.CellSize,
-                gridManager.CellSize,
-                1f
-            );
         }
     }
 }

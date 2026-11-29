@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Stick
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "B\xE2ton"
-  sprite: {fileID: 0}
+  sprite: {fileID: -68751727340038015, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

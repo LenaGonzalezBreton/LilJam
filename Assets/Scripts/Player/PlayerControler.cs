@@ -6,7 +6,10 @@ public class PlayerControler : MonoBehaviour
     [Header("Configuration Joueur")] public int PlayerId = 1;
     public float MoveSpeed = 5f;
     public OrientationType Orientation;
-
+    public KeyCode InteractKey = KeyCode.E;
+    [SerializeField] private PlayerInventory inventory;
+    private PlayerInteraction interaction;
+    
     public enum OrientationType
     {
         Top,
@@ -14,13 +17,23 @@ public class PlayerControler : MonoBehaviour
         Left,
         Right
     }
-     public Rigidbody2D Rb;
-     public Animator Anim;
+    
+    private Rigidbody2D Rb;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
 
-     public bool IsEmpty = true;
+    public bool IsEmpty = true;
      
-     private Vector2 Movement;
+    private Vector2 Movement;
 
+    void Start()
+    {
+        Rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        inventory = GetComponent<PlayerInventory>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        interaction = GetComponent<PlayerInteraction>();
+    }
      
     void Update()
     {
@@ -28,22 +41,17 @@ public class PlayerControler : MonoBehaviour
         Movement.x = Input.GetAxisRaw($"Horizontal_P{PlayerId}");
         Movement.y = Input.GetAxisRaw($"Vertical_P{PlayerId}");
         
-        Anim.SetFloat("Speed", Movement.magnitude);
-        Anim.SetFloat("Horizontal", Movement.x);
-        Anim.SetFloat("Vertical", Movement.y);
+        animator.SetFloat("Speed", Movement.magnitude);
+        animator.SetBool("IsCarrying", !inventory.IsEmpty);
 
         if (Movement.x != 0 || Movement.y != 0)
         {
             SetOrientation(Movement);
         }
-        
-        if(Input.GetKeyDown(KeyCode.E))
+
+        if (Input.GetKeyDown(InteractKey) && interaction != null)
         {
-            PlayerInteraction interaction = GetComponent<PlayerInteraction>();
-            if (interaction != null)
-            {
-                interaction.TryInteract();
-            }
+            interaction.TryInteract();
         }
     }
 
@@ -73,5 +81,10 @@ public class PlayerControler : MonoBehaviour
         {
             Orientation = OrientationType.Bottom;
         }
+        
+        if (Orientation == OrientationType.Left)
+            spriteRenderer.flipX = false;
+        else if (Orientation == OrientationType.Right)
+            spriteRenderer.flipX = true;
     }
 }
