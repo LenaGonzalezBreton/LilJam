@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Coconut_bra
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Soutif noix de coco
-  sprite: {fileID: 0}
+  sprite: {fileID: 1122774824596591943, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}

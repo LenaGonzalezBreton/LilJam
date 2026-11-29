@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Chopsticks
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Paire de baguettes
-  sprite: {fileID: -4450626934675585673, guid: a4ea0b526a5874544bb8cb3013bf32e7, type: 3}
+  sprite: {fileID: 6099581493293703690, guid: c3c0edfcb5ba6d14faf8cce4338183ed, type: 3}
