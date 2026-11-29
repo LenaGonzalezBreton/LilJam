@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Plank
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Planche
-  sprite: {fileID: 0}
+  sprite: {fileID: -3448065967643793268, guid: eed1ca1bb8acc4392b0de2c181f9cba1, type: 3}

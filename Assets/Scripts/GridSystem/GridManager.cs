@@ -7,9 +7,12 @@ namespace GridSystem
         [SerializeField] private int width = 15;
         [SerializeField] private int height = 7;
         [SerializeField] private float cellSize = 1f;
+        
         [SerializeField] private Vector2 origin = Vector2.zero;
+        public float CellSize => cellSize;
         
         private GridCell[,] cells;
+        
         
         private void Start()
         {
@@ -53,6 +56,14 @@ namespace GridSystem
                 origin.y + (position.y + 0.5f) * cellSize,
                 0f
             );
+        }
+
+        public Vector2Int WorldToGridPosition(Vector3 worldPosition)
+        {
+            int x = Mathf.FloorToInt((worldPosition.x - origin.x) / cellSize);
+            int y = Mathf.FloorToInt((worldPosition.y - origin.y) / cellSize);
+
+            return new Vector2Int(x, y);
         }
     }
 }

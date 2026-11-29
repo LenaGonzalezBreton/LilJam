@@ -1,10 +1,12 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class NPCDialogue : MonoBehaviour
 {
     public GameObject dialogueBox;
     public TextMeshProUGUI dialogueText;
+    public Image Object;
     
     public string[] sentences;
     private int sentenceIndex = 0;
@@ -51,6 +53,15 @@ public class NPCDialogue : MonoBehaviour
                  dialogueBox.SetActive(true);
              }
          }
+    }
+
+    private void OnTriggerExit2D(Collider2D collider)
+    {
+        if (collider.CompareTag("DialogueTriggerZone"))
+        {
+            isInTriggerZone = false;
+            dialogueBox.SetActive(false);
+        }
     }
     
 
