@@ -6,11 +6,12 @@ public class NPCDialogue : MonoBehaviour
 {
     public GameObject dialogueBox;
     public TextMeshProUGUI dialogueText;
-    public Image Object;
+    public Sprite Object;
 
     [SerializeField] private NPCOrder npcOrder;
     [SerializeField] private Sprite orderBubbleSprite;
 
+    private Image objectImage;
     private SpriteRenderer dialogueBoxRenderer;
     
     public string[] sentences;
@@ -25,7 +26,12 @@ public class NPCDialogue : MonoBehaviour
             npcOrder = GetComponent<NPCOrder>();
 
         if (dialogueBox != null)
+        {
             dialogueBoxRenderer = dialogueBox.GetComponent<SpriteRenderer>();
+
+            if (objectImage == null)
+                objectImage = dialogueBox.GetComponentInChildren<Image>(true);
+        }
     }
 
     void Start()
@@ -34,8 +40,8 @@ public class NPCDialogue : MonoBehaviour
         if (dialogueBox != null)
             dialogueBox.SetActive(false);
 
-        if (Object != null)
-            Object.gameObject.SetActive(false);
+        if (objectImage != null)
+            objectImage.gameObject.SetActive(false);
     }
     
     void Update()
@@ -115,18 +121,18 @@ public class NPCDialogue : MonoBehaviour
         if (dialogueText != null)
             dialogueText.gameObject.SetActive(false);
 
-        Sprite requestedSprite = npcOrder != null && npcOrder.RequestedItem != null
-            ? npcOrder.RequestedItem.sprite
-            : null;
+        Sprite requestedSprite = Object != null
+            ? Object
+            : (npcOrder != null && npcOrder.RequestedItem != null ? npcOrder.RequestedItem.sprite : null);
 
-        if (Object != null && requestedSprite != null)
+        if (objectImage != null && requestedSprite != null)
         {
             if (orderBubbleSprite != null && dialogueBoxRenderer != null)
                 dialogueBoxRenderer.sprite = orderBubbleSprite;
 
-            Object.sprite = requestedSprite;
-            Object.preserveAspect = true;
-            Object.gameObject.SetActive(true);
+            objectImage.sprite = requestedSprite;
+            objectImage.preserveAspect = true;
+            objectImage.gameObject.SetActive(true);
 
             if (dialogueBox != null)
                 dialogueBox.SetActive(true);
