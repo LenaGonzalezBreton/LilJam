@@ -8,7 +8,8 @@ namespace Player
     {
         [SerializeField] private Transform holdPoint;
         [SerializeField] private GridManager gridManager;
-        
+        [SerializeField] private CounterSlot counterSlot;
+        [SerializeField] private Vector2Int deliveryCell;
         public CarryableItem HeldItem { get; private set; }
 
         public bool IsEmpty => HeldItem == null;
@@ -91,14 +92,15 @@ namespace Player
             GridCell cell = GetAdjacentCell(out Vector2Int cellPosition);
             if (cell == null || cell.Occupant != null) 
                 return;
-            
-            Debug.Log($"Dropping item {HeldItem}");
 
             CarryableItem item = TakeItem();
 
             item.transform.SetParent(null);
             item.transform.position = gridManager.GridToWorld(cellPosition);
             item.SetCarried(false);
+            
+            if (counterSlot != null && cellPosition == deliveryCell)
+                counterSlot.CheckItem(item);
         }
     }
 }

@@ -7,14 +7,16 @@ public class CounterSlot : MonoBehaviour
     [SerializeField] private NPCOrder currentOrder;
     [SerializeField] private ItemData depositedItem;
     public event Action<NPCOrder> OrderCompleted;
+    public ParticleSystem successParticles;
     
-    private void OnTriggerEnter2D(Collider2D other)
+    public void CheckItem(CarryableItem item)
     {
-        CarryableItem item = other.GetComponentInParent<CarryableItem>();
+        successParticles.Play();
         if (item == null)
             return;
 
-        TryDeposit(item.Data);
+        if (TryDeposit(item.Data))
+            Destroy(item.gameObject);
     }
     
     public void SetCurrentOrder(NPCOrder order)
@@ -23,7 +25,7 @@ public class CounterSlot : MonoBehaviour
     }
     public bool TryDeposit(ItemData item)
     {
-        if (item == null || depositedItem !=null || currentOrder == null)
+        if (item == null || currentOrder == null || item != currentOrder.RequestedItem)
             return false;
         depositedItem = item;
         CheckDelivery();
@@ -32,13 +34,12 @@ public class CounterSlot : MonoBehaviour
 
     private void CheckDelivery()
     {
-        if (depositedItem != currentOrder.RequestedItem)
-            return;
         NPCOrder completedOrder = currentOrder;
         
         depositedItem = null;
         currentOrder = null;
         Debug.Log("Order completed");
+        successParticles.Play();
         
         OrderCompleted?.Invoke(completedOrder);
     }
