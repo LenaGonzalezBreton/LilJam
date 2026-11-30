@@ -1,6 +1,6 @@
 # Pair & Son
 
-*Jeu de coopération locale créé pour la game jam Epitech.*
+*Jeu de coopération locale créé pour la game jam Epitech sur le thème de : They make a good pair*
 
 Incarnez deux marmottes, un père et son fils, qui fabriquent des objets pour les habitants du village. Chaque commande représente une paire, des gants de boxe au soutien-gorge en noix de coco.
 
